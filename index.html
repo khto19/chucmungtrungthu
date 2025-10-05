@@ -1,0 +1,180 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Trung Thu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+        }
+
+        .container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: slideUp 1.5s ease-in-out;
+        }
+
+        .lantern {
+            width: 150px;
+            height: 150px;
+            background: url('https://img.icons8.com/color/150/000000/lantern.png') no-repeat center;
+            background-size: contain;
+            animation: float 3s ease-in-out infinite;
+            margin: 20px auto;
+        }
+
+        .moon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background: url('https://img.icons8.com/emoji/100/000000/full-moon-emoji.png') no-repeat center;
+            background-size: contain;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 1.5s infinite ease-in-out;
+        }
+
+        /* Tạo nhiều ngôi sao ngẫu nhiên */
+        .star:nth-child(1) { top: 10%; left: 20%; width: 2px; height: 2px; animation-delay: 0s; }
+        .star:nth-child(2) { top: 20%; left: 40%; width: 3px; height: 3px; animation-delay: 0.5s; }
+        .star:nth-child(3) { top: 30%; left: 60%; width: 2px; height: 2px; animation-delay: 1s; }
+        .star:nth-child(4) { top: 40%; left: 80%; width: 4px; height: 4px; animation-delay: 0.2s; }
+        .star:nth-child(5) { top: 50%; left: 10%; width: 2px; height: 2px; animation-delay: 0.8s; }
+        .star:nth-child(6) { top: 60%; left: 30%; width: 3px; height: 3px; animation-delay: 1.2s; }
+        .star:nth-child(7) { top: 70%; left: 50%; width: 2px; height: 2px; animation-delay: 0.4s; }
+        .star:nth-child(8) { top: 80%; left: 70%; width: 4px; height: 4px; animation-delay: 1s; }
+        .star:nth-child(9) { top: 90%; left: 90%; width: 2px; height: 2px; animation-delay: 0.6s; }
+        .star:nth-child(10) { top: 15%; left: 5%; width: 3px; height: 3px; animation-delay: 0.3s; }
+
+        /* Animation keyframes */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes glow {
+            0% { opacity: 0.8; transform: scale(1); filter: brightness(1); }
+            50% { opacity: 1; transform: scale(1.1); filter: brightness(1.2); }
+            100% { opacity: 0.8; transform: scale(1); filter: brightness(1); }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            p { font-size: 1.3rem; }
+            .lantern { width: 120px; height: 120px; }
+            .moon { width: 80px; height: 80px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            p { font-size: 1.1rem; }
+            .lantern { width: 100px; height: 100px; }
+            .moon { width: 60px; height: 60px; top: 10px; right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+    <div class="container">
+        <div class="moon"></div>
+        <h1>Chúc Mừng Trung Thu</h1>
+        <p id="wishes">Chúc bạn một mùa Trung Thu tràn đầy niềm vui, ánh trăng sáng rực và những khoảnh khắc ấm áp bên gia đình!</p>
+        <div class="lantern"></div>
+    </div>
+
+    <script>
+        // Chờ trang load xong rồi prompt nhập tên
+        window.addEventListener('load', function() {
+            let name = prompt("Nhập tên của người bạn muốn chúc mừng:");
+            if (name && name.trim() !== "") {
+                document.getElementById('wishes').innerText = `Chúc ${name} một mùa Trung Thu tràn đầy niềm vui, ánh trăng sáng rực và những khoảnh khắc ấm áp bên gia đình!`;
+            }
+            // Hiển thị container với transition mượt
+            document.querySelector('.container').classList.add('visible');
+        });
+    </script>
+</body>
+</html>
+```
